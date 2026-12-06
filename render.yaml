@@ -1,22 +1,17 @@
 services:
   - type: web
-    name: cloudbridge-minecraft
+    name: botgdl
     runtime: node
-    plan: starter
-    rootDir: api
+    plan: free
     buildCommand: npm install
     startCommand: npm start
-    healthCheckPath: /health
-    disk:
-      name: cloudbridge-data
-      mountPath: /var/data
-      sizeGB: 1
+    healthCheckPath: /
     envVars:
       - key: NODE_ENV
         value: production
-      - key: DATA_DIR
-        value: /var/data
-      - key: ADMIN_TOKEN
-        sync: false
-      - key: BRIDGE_TOKEN
-        sync: false
+      - key: MC_HOST
+        value: 5.9.41.143
+      - key: MC_PORT
+        value: 34606
+      - key: BOT_NAME
+        value: Botgdl

@@ -4,23 +4,32 @@ A Mineflayer Minecraft bot hosted as a Render Web Service. The HTTP service serv
 
 ## Render deployment
 
-Create a Render Web Service from this repository. Render can use the included `render.yaml`.
+Create a Web Service from this repository:
 
+- Runtime: Node
 - Build command: `npm install`
 - Start command: `npm start`
+- Health check path: `/`
 
-## Bot configuration
+## Environment variables
 
-Defaults are already filled in:
+Set these in Render → your service → Environment:
 
-- Minecraft host: `5.9.41.143`
-- Minecraft port: `34606`
-- Username: `Botgdl`
-- Authentication: offline
+- `MC_HOST` = `5.9.41.143`
+- `MC_PORT` = `34606`
+- `BOT_NAME` = `Botgdl`
+- `BOT_PASSWORD` = a password you choose for Botgdl (keep it secret; do not commit it to GitHub)
 
-Optional environment variables: `MC_HOST`, `MC_PORT`, `BOT_NAME`, and `MC_VERSION`.
+Optional: `MC_VERSION` = the exact Minecraft protocol version if automatic version detection does not work.
 
-After joining, the bot sends these commands in order:
+## Startup behavior
+
+After joining, the bot tries AuthMe commands in this order:
+
+1. `/register <password> <password>`
+2. `/login <password>`
+
+This handles both a new AuthMe account and an account that was already registered. It then sends:
 
 1. `/mv tp test`
 2. `/tp 93.71 -61 45.32`
@@ -28,4 +37,4 @@ After joining, the bot sends these commands in order:
 
 The bot attempts to jump once per second and reconnects 10 seconds after disconnecting.
 
-The Minecraft server must be online, reachable from Render, and configured to allow the Botgdl username and the requested commands. If the server is in online-mode, offline authentication will not work; configure a compatible authentication method before deployment.
+The server must be reachable from Render, allow the Botgdl username, use a compatible offline-mode setup for this configuration, and grant the bot permission to run the requested commands. AuthMe must be installed for register/login to work. The password must be set as the Render environment variable `BOT_PASSWORD`.

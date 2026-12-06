@@ -7,6 +7,7 @@ const PORT = Number(process.env.PORT || 10000);
 const HOST = process.env.MC_HOST || "5.9.41.143";
 const MC_PORT = Number(process.env.MC_PORT || 34606);
 const BOT_NAME = process.env.BOT_NAME || "Botgdl";
+const BOT_PASSWORD = process.env.BOT_PASSWORD || "";
 const MC_VERSION = process.env.MC_VERSION || false;
 
 const BLANK_PAGE = `<!doctype html>
@@ -48,20 +49,34 @@ function startBot() {
   bot.once("spawn", () => {
     console.log(`${BOT_NAME} joined the server`);
 
-    const commands = [
-      "/mv tp test",
-      "/tp 93.71 -61 45.32",
-      "/gamemode creative"
-    ];
-
-    commands.forEach((command, index) => {
+    if (!BOT_PASSWORD) {
+      console.error("BOT_PASSWORD is missing. Set it in Render Environment; AuthMe and server commands are skipped.");
+    } else {
+      // AuthMe: try registering first. If the account already exists,
+      // the register attempt is rejected and the following login succeeds.
       setTimeout(() => {
-        if (bot && bot.player) {
-          console.log("Sending command:", command);
-          bot.chat(command);
-        }
-      }, 1500 * (index + 1));
-    });
+        if (bot && bot.player) bot.chat(`/register ${BOT_PASSWORD} ${BOT_PASSWORD}`);
+      }, 1500);
+
+      setTimeout(() => {
+        if (bot && bot.player) bot.chat(`/login ${BOT_PASSWORD}`);
+      }, 4000);
+
+      const commands = [
+        "/mv tp test",
+        "/tp 93.71 -61 45.32",
+        "/gamemode creative"
+      ];
+
+      commands.forEach((command, index) => {
+        setTimeout(() => {
+          if (bot && bot.player) {
+            console.log("Sending command:", command);
+            bot.chat(command);
+          }
+        }, 7000 + 2000 * index);
+      });
+    }
 
     const jumpTimer = setInterval(() => {
       if (!bot || !bot.entity) return;

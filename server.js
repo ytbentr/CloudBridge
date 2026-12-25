@@ -4,7 +4,7 @@ const mineflayer = require("mineflayer");
 const app = express();
 const PORT = Number(process.env.PORT || 10000);
 
-const HOST = process.env.MC_HOST || "5.9.41.143";
+const HOST = process.env.MC_HOST || "asfadfafwqddaadadadadzdadadd.mcsh.gg";
 const MC_PORT = Number(process.env.MC_PORT || 34606);
 const BOT_NAME = process.env.BOT_NAME || "Botgdl";
 const BOT_PASSWORD = process.env.BOT_PASSWORD || "";

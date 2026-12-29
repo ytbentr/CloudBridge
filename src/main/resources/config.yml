@@ -1,0 +1,9 @@
+# System-chat messages containing any of these phrases are hidden from players.
+# Matching is case-insensitive.
+blocked-phrases:
+  - "mcserverhost.com"
+  - "mcserverhost"
+  - "mcsh.gg"
+
+# Log when a message is blocked.
+debug: false

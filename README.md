@@ -1,40 +1,46 @@
-# Botgdl
+# CloudBridge
 
-A Mineflayer Minecraft bot hosted as a Render Web Service. The HTTP service serves only a blank white page.
+A lightweight Bukkit/Purpur plugin that filters McServerHost promotional announcements from outgoing system-chat packets.
 
-## Render deployment
+## Requirements
 
-Create a Web Service from this repository:
+- Purpur 1.21.11
+- Java 21 or newer
+- ProtocolLib 5.5.0 development build (1.21.11 support)
 
-- Runtime: Node
-- Build command: `npm install`
-- Start command: `npm start`
-- Health check path: `/`
+## Build
 
-## Environment variables
+Run:
 
-Set these in Render → your service → Environment:
+```bash
+mvn clean package
+```
 
-- `MC_HOST` = `5.9.41.143`
-- `MC_PORT` = `34606`
-- `BOT_NAME` = `Botgdl`
-- `BOT_PASSWORD` = a password you choose for Botgdl (keep it secret; do not commit it to GitHub)
+The plugin jar is created at:
 
-Optional: `MC_VERSION` = the exact Minecraft protocol version if automatic version detection does not work.
+```
+target/CloudBridge.jar
+```
 
-## Startup behavior
+## Install
 
-After joining, the bot tries AuthMe commands in this order:
+1. Install ProtocolLib on the server.
+2. Put `CloudBridge.jar` in the server's `plugins` folder.
+3. Restart the server.
+4. Edit `plugins/CloudBridge/config.yml` if you want to change the filtered phrases.
 
-1. `/register <password> <password>`
-2. `/login <password>`
+## Configuration
 
-This handles both a new AuthMe account and an account that was already registered. It then sends:
+`blocked-phrases` contains case-insensitive text fragments. Any outgoing system-chat message containing one of them is cancelled for the recipient.
 
-1. `/mv tp test`
-2. `/tp 93.71 -61 45.32`
-3. `/gamemode creative`
+After changing the configuration, run:
 
-The bot attempts to jump once per second and reconnects 10 seconds after disconnecting.
+```
+/cloudbridge reload
+```
 
-The server must be reachable from Render, allow the Botgdl username, use a compatible offline-mode setup for this configuration, and grant the bot permission to run the requested commands. AuthMe must be installed for register/login to work. The password must be set as the Render environment variable `BOT_PASSWORD`.
+The command requires `cloudbridge.admin` (operators by default).
+
+## Notes
+
+CloudBridge filters the outgoing system-chat packet type. It does not remove messages from server logs or change the hosting provider's service configuration.

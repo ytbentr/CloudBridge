@@ -1,0 +1,16 @@
+name: CloudBridge
+version: 1.0.0
+main: dev.ytbentr.cloudbridge.CloudBridgePlugin
+api-version: '1.21'
+description: Filters McServerHost promotional system-chat announcements.
+depend:
+  - ProtocolLib
+commands:
+  cloudbridge:
+    description: CloudBridge administration command.
+    usage: /cloudbridge reload
+    permission: cloudbridge.admin
+permissions:
+  cloudbridge.admin:
+    description: Allows reloading CloudBridge configuration.
+    default: op

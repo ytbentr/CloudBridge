@@ -123,7 +123,7 @@ public final class CloudBridgePlugin extends JavaPlugin {
                 return false;
             }
 
-            // Search visible component content and clickEvent targets. Hover metadata is ignored.
+            // Search visible component content plus clickEvent and hoverEvent payloads.
             StringBuilder visibleText = new StringBuilder();
             extractVisibleText(JsonParser.parseString(json), visibleText);
 
@@ -196,6 +196,14 @@ public final class CloudBridgePlugin extends JavaPlugin {
             extractVisibleText(clickObject.get("value"), output);
             // Newer component formats may expose the payload as "contents".
             extractVisibleText(clickObject.get("contents"), output);
+        }
+
+        // Inspect hoverEvent payloads too, including text components and legacy values.
+        JsonElement hoverEvent = object.get("hoverEvent");
+        if (hoverEvent != null && hoverEvent.isJsonObject()) {
+            JsonObject hoverObject = hoverEvent.getAsJsonObject();
+            extractVisibleText(hoverObject.get("contents"), output);
+            extractVisibleText(hoverObject.get("value"), output);
         }
 
         JsonElement score = object.get("score");

@@ -123,8 +123,7 @@ public final class CloudBridgePlugin extends JavaPlugin {
                 return false;
             }
 
-            // Search only component content. JSON metadata such as clickEvent and hoverEvent
-            // is deliberately ignored so hidden URLs/commands do not trigger false matches.
+            // Search visible component content and clickEvent targets. Hover metadata is ignored.
             StringBuilder visibleText = new StringBuilder();
             extractVisibleText(JsonParser.parseString(json), visibleText);
 
@@ -188,6 +187,16 @@ public final class CloudBridgePlugin extends JavaPlugin {
         extractVisibleText(object.get("selector"), output);
         extractVisibleText(object.get("keybind"), output);
         extractVisibleText(object.get("nbt"), output);
+
+        // Also inspect clickEvent targets (for example, the URL behind a clickable label).
+        // This prevents a harmless-looking label from linking to a blocked domain.
+        JsonElement clickEvent = object.get("clickEvent");
+        if (clickEvent != null && clickEvent.isJsonObject()) {
+            JsonObject clickObject = clickEvent.getAsJsonObject();
+            extractVisibleText(clickObject.get("value"), output);
+            // Newer component formats may expose the payload as "contents".
+            extractVisibleText(clickObject.get("contents"), output);
+        }
 
         JsonElement score = object.get("score");
         if (score != null && score.isJsonObject()) {
